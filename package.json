@@ -1,0 +1,28 @@
+{
+  "name": "friendly-spoon",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A complete Python (CPython 3.14) environment that runs entirely inside the browser",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vite build --logLevel warn && node --test --test-concurrency=3 --test-timeout=180000 \"tests/*.test.js\""
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/highlight": "^1.2.5",
+    "codemirror": "^6.0.2",
+    "pyodide": "^314.0.8"
+  }
+}

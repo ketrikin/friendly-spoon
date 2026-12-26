@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Friendly Spoon: Python in your browser</title>
+    <link rel="icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="toggle-side" class="quiet" aria-label="Show or hide the sidebar" aria-expanded="true">☰</button>
+      <h1>Friendly Spoon</h1>
+      <span id="status" role="status">Starting Python…</span>
+      <select id="examples" aria-label="Open an example">
+        <option value="">Examples</option>
+      </select>
+      <button id="restart" title="Start a fresh interpreter. Files are kept.">Restart</button>
+      <button id="run" class="primary" title="Run the open file (Ctrl+Enter)">Run</button>
+    </header>
+    <div id="notice" hidden><span></span><button class="quiet" aria-label="Dismiss">✕</button></div>
+    <main>
+      <aside id="side">
+        <div class="tabs" role="tablist" aria-label="Sidebar">
+          <button role="tab" id="tab-files" aria-controls="panel-files" aria-selected="true">Files</button>
+          <button role="tab" id="tab-packages" aria-controls="panel-packages" aria-selected="false">Packages</button>
+          <button role="tab" id="tab-variables" aria-controls="panel-variables" aria-selected="false">Variables</button>
+        </div>
+        <section id="panel-files" role="tabpanel" aria-labelledby="tab-files">
+          <div class="actions">
+            <button id="new-file">New</button>
+            <button id="upload">Upload</button>
+            <button id="download-all">Download all</button>
+            <input id="upload-input" type="file" multiple hidden />
+          </div>
+          <ul id="files"></ul>
+        </section>
+        <section id="panel-packages" role="tabpanel" aria-labelledby="tab-packages" hidden>
+          <form id="install" class="actions">
+            <input id="package-name" placeholder="Package name" aria-label="Package name" autocapitalize="off" autocomplete="off" spellcheck="false" required />
+            <button>Install</button>
+          </form>
+          <p class="hint">numpy, pandas, matplotlib and about 300 others load on their own when you import them. Anything on PyPI with a pure Python wheel can be installed here.</p>
+          <ul id="packages" class="rows"></ul>
+        </section>
+        <section id="panel-variables" role="tabpanel" aria-labelledby="tab-variables" hidden>
+          <p id="no-variables" class="hint">Run a file or type in the console. Your variables appear here.</p>
+          <ul id="variables" class="rows"></ul>
+        </section>
+      </aside>
+      <section id="work">
+        <div id="editor-pane">
+          <div id="open-files" class="tabs" role="tablist" aria-label="Open files"></div>
+          <div id="editor"></div>
+          <p id="no-file" class="hint" hidden>Pick a file on the left, or create a new one.</p>
+        </div>
+        <div id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize console" tabindex="0"></div>
+        <div id="console-pane">
+          <div id="console-bar">
+            <span>Console</span>
+            <button id="clear" class="quiet">Clear</button>
+          </div>
+          <div id="console">
+            <div id="output" role="log" aria-label="Program output"></div>
+            <div id="prompt-row">
+              <span id="prompt" aria-hidden="true">&gt;&gt;&gt;</span>
+              <textarea id="input" rows="1" aria-label="Python console input" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+            </div>
+            <div id="completions" hidden></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="ask">
+      <form method="dialog">
+        <label for="ask-input"></label>
+        <input id="ask-input" autocapitalize="off" autocomplete="off" spellcheck="false" />
+        <div class="buttons">
+          <button type="button" value="cancel">Cancel</button>
+          <button class="primary" value="ok"></button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
